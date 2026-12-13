@@ -65,6 +65,12 @@ for(const a of all('.hint')){
  a.addEventListener('click',e=>{
   if(a.dataset.dismiss){delete a.dataset.dismiss;a.classList.remove('active');return}
   if(tapped===a&&e.detail!==0){tapped=null;e.preventDefault();e.stopImmediatePropagation();show();return}
+  if(a.matches('.west')){
+   const punched=a.classList.contains('active')&&a.getAttribute('aria-pressed')==='true'
+   a.setAttribute('aria-pressed',String(!punched))
+   a.setAttribute('aria-label',punched?'West Bengal, punch a Kolkata tram ticket':'West Bengal. Nomoshkar! Hello from Kolkata. Reset ticket')
+   if(!punched){tone(245,.04,.05);tone(920,.025,.13,.075)}
+  }
   if(a.tagName==='BUTTON'&&a.id!=='copy')show()
   if(a.id==='copy'){show();a.classList.add('sent');setTimeout(()=>a.classList.remove('sent'),800)}
  })
