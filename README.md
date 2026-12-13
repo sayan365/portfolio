@@ -20,3 +20,5 @@ Cloudflare Pages can serve the repository root directly from the main branch.
 
 The Kolkata riverside illustration was generated for this portfolio. The game score and colour theme stay in local storage.
 The /activity Pages Function reads the public GitHub contribution calendar and caches it for six hours. calendar.json and the embedded snapshot keep a dated graph available offline or during upstream failures. No access token is required.
+
+The hover portrait is an AI-stylized version of my Twitter photo. The motorcycle print uses a screenshot of MotoAlbum.

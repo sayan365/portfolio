@@ -95,9 +95,6 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
 .deplozen .tip{background:#171e2a;color:white;font:13px Plex;display:block;width:204px}
 .deplozen i{display:block;width:100%;margin:10px 0 7px;height:3px;background:#6cdda5;transform-origin:left}
 .deplozen small{color:#80eebf;font:12px Plex}
-.motorcycles .tip{display:block;overflow:hidden;text-align:center;width:170px;background:var(--paper);padding-top:7px}
-.motorcycles .tip svg{width:44px;height:44px;stroke-width:1.5;color:var(--blue)}
-.motorcycles b{display:block;font:20px Note;border-top:1px dashed var(--text)}
 .github .tip{display:block;width:min(370px,92vw);max-width:none}
 .github svg{width:18px;height:18px;margin-right:7px;color:var(--ink)}
 #calendar{display:grid;gap:1px;margin:12px 0 8px;grid-template-rows:repeat(7,1fr)}
@@ -128,7 +125,6 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
  .pagesays.active .tip>span{display:block;animation:dots .65s forwards}
  .deplozen.active i{animation:load .75s both}
  .deplozen.active small{animation:reply .2s .73s backwards}
- .motorcycles.active svg{animation:ride 1.1s both}
  .github.active i{animation:fill .24s var(--delay) backwards}
  .twitter.active svg{animation:turn .46s}
  .twitter.active b{animation:reply .28s .1s backwards}
@@ -143,7 +139,6 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
  @keyframes reply{from{transform:translateY(5px);opacity:0}}
  @keyframes dots{0%,45%{opacity:.55}25%,60%{opacity:1}100%{opacity:0}}
  @keyframes load{from{transform:scaleX(0)}50%{transform:scaleX(.55)}}
- @keyframes ride{from{transform:translateX(-108px)}65%{transform:translateX(11px) rotate(-14deg)}}
  @keyframes fill{from{transform:scale(.1);opacity:.1}}
  @keyframes turn{from{transform:rotate(-120deg) scale(.5)}}
  @keyframes bounce{from{transform:translateY(-15px)}40%{transform:translateY(3px)}65%{transform:translateY(-5px)}}
@@ -156,8 +151,8 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
 html{overflow-x:clip}.motorcycles.active .tip{overflow:visible}.hint:not(.active) .tip{pointer-events:none}
 .hint:not(.active):not(.measuring) .tip{display:none}.hint.measuring .tip{transition:none}
 
-.identity{position:relative;font-size:19px;line-height:1.55;letter-spacing:-.025em}
-.identity h1{font:inherit;font-weight:545}
+.identity{position:relative;font-size:18px;line-height:1.625;letter-spacing:-.012em}
+.identity h1{font:inherit;font-weight:500}
 .identity button{vertical-align:top}
 .role button{position:static;color:var(--text)}
 .role button>span:first-child{border-bottom:1px dashed #7591d4}
@@ -165,10 +160,7 @@ html{overflow-x:clip}.motorcycles.active .tip{overflow:visible}.hint:not(.active
 .identity .hint:is(:hover,:focus-visible,.active)>span:first-child{background:none;color:var(--blue)}
 .role .layers:is(:hover,:focus-visible,.active)>span:first-child{color:#39914f}
 .identity .hint .tip{position:absolute;display:block;left:auto;right:calc(100% + 13px);top:50%;bottom:auto;transform:translateY(-50%);padding:0;background:none;border:none;box-shadow:none;border-radius:0;transition:none}
-.identity .who .tip{width:128px;height:128px;top:92%;right:calc(100% + 9px);mix-blend-mode:multiply;mask-image:linear-gradient(transparent,#000 22% 78%,transparent),radial-gradient(ellipse 54% 81%,#000 72%,transparent);mask-composite:intersect}
-.who img,.who .tip:after{display:block;width:100%;height:100%;filter:grayscale(1) contrast(1.35)}
-.who .tip:after{content:"";position:absolute;inset:0;background:url(sayan.jpg) center/cover;filter:grayscale(1) blur(2px);transform:skewX(-20deg) translateX(16px);mask-image:linear-gradient(transparent 30%,#000 38%,transparent 50%);opacity:.58}
-.dark .identity .who .tip{mix-blend-mode:normal;mask-image:radial-gradient(ellipse 50% 54% at 48% 50%,#000 58%,transparent 99%)}
+.identity .who .tip{width:130px;height:115px;top:85%;right:calc(100% + 4px)}
 .identity .layers .tip{height:74px;width:80px;right:calc(100% + 14px)}
 .layers i{position:absolute;left:15px;top:31px;width:46px;height:46px;border-radius:9px;transform:scaleY(.55) rotate(45deg);background:#2b8153;box-shadow:4px 4px #175e37;border:2px solid #285f46}
 .layers i:nth-child(2){top:16px;background:#77bf75;box-shadow:4px 4px #3b8b52}
@@ -191,14 +183,12 @@ html{overflow-x:clip}.motorcycles.active .tip{overflow:visible}.hint:not(.active
 @media(max-width:370px){.identity{font-size:16px}header{min-height:62px}header nav{position:relative}nav>button{width:24px}.switch{padding:2px;margin-left:1px}.switch button{padding:5px}}
 @media(prefers-reduced-motion:no-preference){
  .who.active img{animation:show-photo .42s ease-out}
- .who.active .tip:after{animation:smear .54s ease-out}
  .layers.active i{animation:rise .4s cubic-bezier(.18,.75,.4,1.35) backwards}
  .layers.active i:nth-child(2){animation-delay:.06s}
  .layers.active i:nth-child(3){animation-delay:.12s}
  .engineer.active svg{animation:mesh 4s linear infinite}
  .engineer.active svg+svg{animation:mesh 2.65s linear infinite reverse}
- @keyframes show-photo{from{opacity:0;transform:translateX(13px);filter:grayscale(1) blur(6px)}}
- @keyframes smear{from{transform:translateX(-14px) skewX(25deg);opacity:1}}
+ @keyframes show-photo{from{opacity:0;transform:translateX(13px);filter:blur(4px)}}
  @keyframes rise{from{translate:0 18px;opacity:0}}
  @keyframes mesh{to{rotate:360deg}}
 }
@@ -208,3 +198,17 @@ html{overflow-x:clip}.motorcycles.active .tip{overflow:visible}.hint:not(.active
  header:has(.identity .who.active){padding-bottom:113px}
  .identity .hint.who .tip{mask-image:linear-gradient(#000 80%,transparent)}
 }
+.identity h1 .hint.who:is(:hover,:focus-visible,.active),.identity h1 .hint.who:is(:hover,:focus-visible,.active)>span:first-child{color:var(--ink)}
+.who img{display:block;width:100%;height:100%;mask-image:linear-gradient(black 83%,transparent 100%)}
+.dark .who img{filter:drop-shadow(0 0 6px #d2deff59)}
+.motorcycles .tip{display:block;width:min(320px,87vw);max-width:none;bottom:calc(100% + 15px)}
+.motorcycles .tip.below{bottom:auto;top:calc(100% + 16px)}
+.print{display:block;padding:8px 8px 0;background:#fff;color:#173b92;box-shadow:0 1px 3px #10132225,0 8px 23px #10132230;transform:rotate(-2deg);border-radius:3px;position:relative}
+.print:before{content:'';position:absolute;width:26%;height:19px;background:#e3d7b3b8;top:-9px;left:36%;transform:rotate(5deg);box-shadow:0 1px 1px #0001}
+.print img{display:block;width:100%;height:auto}
+.print b{display:block;text-align:center;font:21px/1.55 Note}
+@media(prefers-reduced-motion:no-preference){
+.motorcycles.active .print{animation:develop .35s cubic-bezier(.18,.82,.31,1.19)}
+@keyframes develop{from{transform:translateY(12px) rotate(4deg) scale(.84);opacity:0}}
+}
+.motorcycles.active .tip{pointer-events:auto}.motorcycles .tip:before{content:"";position:absolute;inset:-18px 0;z-index:-1}
