@@ -394,36 +394,22 @@ details:not([open]) summary:not(:hover,:focus-visible) .simulation>span:nth-chil
 .logrow{display:block;position:relative;margin-top:10px;padding-left:20px;font-size:13px;line-height:1.42}
 .logrow:before{content:"";position:absolute;left:1px;top:5px;width:10px;height:5px;border:solid #269460;border-width:0 0 2px 2px;transform:rotate(-45deg)}
 .dark .logrow:before{border-color:#76dda2}
-.intro .frontend .tip{padding:0;overflow:hidden;width:202px}
-.windowtop{display:flex;align-items:center;gap:4px;background:var(--tint);font:11px Plex;padding:8px 10px}
-.windowtop i{width:7px;height:7px;border-radius:50%;background:#ef8275}
-.windowtop i+i{background:#e7b851}
-.windowtop i:last-child{background:#4dbe88;margin-right:13px}
-.wire{display:grid;grid-template-columns:1fr 1fr;gap:7px;padding:12px}
-.wire i{background:var(--light);border-radius:5px;height:30px}
-.wire i:first-child{grid-column:span 2;background:var(--blue);height:12px;width:63%}
-.wire i:last-child{border:1.5px solid var(--blue)}
-.pointer{position:absolute;right:33px;bottom:7px}
-.pointer svg{width:22px;height:22px}
-.flow,.matches{display:flex;align-items:center;justify-content:space-between;font:12px Plex}
-.flow b{background:var(--tint);padding:6px;border-radius:6px}
-.flow i{position:relative;flex:1;height:1px;background:var(--blue)}
-.flow i:after{content:"";position:absolute;top:-3px;right:0;width:7px;height:7px;background:var(--blue);border-radius:50%}
-.matches{margin-top:14px;gap:4px;color:var(--text)}
-.matches i{height:17px;width:13px;background:var(--blue);border-radius:3px}
-.matches i+i{height:13px;opacity:.74}
-.matches i:last-child{height:9px;opacity:.5}
 @media(prefers-reduced-motion:no-preference){
  .college.active path{animation:scribble .52s .12s ease-out backwards}
  @keyframes scribble{from{stroke-dashoffset:1}}
- .office.active .logrow,.frontend.active .wire i,.backend.active .matches i{animation:appear .27s .08s backwards}
- .office.active .logrow:last-child,.frontend.active .wire i+i{animation-delay:.23s}
- .frontend.active .wire i:last-child{animation-delay:.36s}
- .frontend.active .pointer{animation:place .65s ease-out}
- @keyframes place{from{transform:translate(25px,20px)}65%{transform:translate(-3px,-6px)}85%{transform:scale(.75)}}
- .backend.active .flow i:after{animation:packet .48s ease-in-out}
- @keyframes packet{from{right:95%}}
- .backend.active .matches i{animation-delay:.43s}
- .backend.active .matches i+i{animation-delay:.53s}
- .backend.active .matches i:last-child{animation-delay:.63s}
+ .office.active .logrow{animation:appear .27s .08s backwards}
+ .office.active .logrow:last-child{animation-delay:.23s}
+}
+.notepage .campus{font:12px/24px Geist}
+.resume{display:inline-flex;align-items:center;gap:7px;vertical-align:middle;padding:5px 9px;border:1px solid var(--line);border-radius:8px;background:var(--tint);color:var(--ink);font:500 15px/1.35 Geist;letter-spacing:-.02em}
+.resume svg{width:14px;height:14px}
+.papericon{display:grid;gap:2px;width:13px;padding:3px 2px;border:1.4px solid currentColor;border-radius:2px;transform:rotate(-8deg);color:var(--blue);background:var(--paper)}
+.papericon i{height:1px;background:currentColor}
+.papericon i:last-child{width:65%}
+.resume:is(:hover,:focus-visible){color:var(--blue);border-color:currentColor}
+@media(prefers-reduced-motion:no-preference){
+ .resume svg,.papericon{transition:transform .24s}
+ .resume:is(:hover,:focus-visible) svg{transform:translate(1px,-1px)}
+ .resume:is(:hover,:focus-visible) .papericon{animation:unfold .48s ease-out both}
+ @keyframes unfold{0%{transform:rotate(-8deg)}30%{transform:perspective(32px) rotateX(64deg)}72%{transform:rotate(5deg) scale(1.24)}100%{transform:scale(1.1)}}
 }
