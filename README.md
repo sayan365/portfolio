@@ -26,4 +26,4 @@ The hover portrait is an AI-stylized version of my Twitter photo. The motorcycle
 
 Project previews use captured public demos and public repository screenshots for Mentionish, DealFlow and SmartGallery.
 
-Both Pages projects follow main. The original homepage redirects to https://sayanv0.pages.dev/. Only publish the contact-redacted Sayan-Das-Resume.pdf here.
+Only sayanv0.pages.dev follows main. Automatic builds are disabled on the old project, whose last deployment (b6e0aac) redirects its homepage to https://sayanv0.pages.dev/. Only publish the contact-redacted Sayan-Das-Resume.pdf here.
