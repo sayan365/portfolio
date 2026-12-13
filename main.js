@@ -5,7 +5,7 @@ document.querySelector('nav').hidden=false
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},get=k=>{try{return localStorage.getItem(k)}catch{}}
 function theme(on){document.documentElement.classList.toggle('dark',on);$('#theme').setAttribute('aria-pressed',on)}
 theme(get('mode')?get('mode')==='night':matchMedia('(prefers-color-scheme:dark)').matches)
-$('#theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);save('mode',dark?'night':'day')}
+$('#theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);draw();save('mode',dark?'night':'day')}
 let sound=false,ctx
 function tone(freq,volume=.043,duration=.1,delay=0){
  if(!sound||!window.AudioContext)return
@@ -60,7 +60,7 @@ for(const a of all('.hint')){
  a.onpointerenter=e=>{if(e.pointerType==='mouse'){show();tone(750+all('.hint').indexOf(a)*42,.015,.06)}}
  a.onpointerleave=e=>{if(e.pointerType==='mouse'&&!a.matches(':focus-visible'))a.classList.remove('active')}
  a.onfocus=()=>{if(a.matches(':focus-visible'))show()}
- a.onblur=()=>a.classList.remove('active')
+ a.onblur=()=>{if(!a.closest('.identity')||!matchMedia('(pointer:coarse)').matches)a.classList.remove('active')}
  a.onpointerdown=e=>{if(a.closest('.identity')&&e.pointerType==='touch'&&a.classList.contains('active'))a.dataset.dismiss='yes';tapped=e.pointerType==='touch'&&a.tagName==='A'&&!a.classList.contains('active')?a:null}
  a.addEventListener('click',e=>{
   if(a.dataset.dismiss){delete a.dataset.dismiss;a.classList.remove('active');return}
@@ -69,7 +69,8 @@ for(const a of all('.hint')){
   if(a.id==='copy'){show();a.classList.add('sent');setTimeout(()=>a.classList.remove('sent'),800)}
  })
 }
-document.addEventListener('pointerdown',e=>{for(let a of all('.hint.active'))if(!a.contains(e.target))a.classList.remove('active')})
+// Closing the mobile header on pointerdown moves the intended tap target before click.
+document.addEventListener('click',e=>{for(const a of all('.hint.active'))if(!a.contains(e.target))a.classList.remove('active')},true)
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(let a of all('.active'))a.classList.remove('active');if(!$('#text').hidden)mode(false)}})
 
 function mode(on){$('#human').hidden=on;$('#text').hidden=!on;$('#machine').setAttribute('aria-pressed',on);$('#person').setAttribute('aria-pressed',!on);if(on)pause()}
@@ -86,21 +87,25 @@ let w,paint='#ffb51b',phase='ready',best=Number(get('taxi-best'))||0,score=0,tra
 function rect(x,y,width,height,tint){c.fillStyle=tint;c.fillRect(Math.round(x),Math.round(y),width,height)}
 function disc(x,y,r,tint){c.fillStyle=tint;c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fill()}
 function draw(){
- const ink='#203458',light='#fafdff'
- rect(0,0,w,168,'#eff5ff')
- disc(w*.78,80,23,'#ffda86')
+ const night=document.documentElement.classList.contains('dark')
+ const ink=night?'#080e1b':'#203458',light='#fafdff',building=night?'#32405c':'#dce8fa'
+ rect(0,0,w,168,night?'#1c263c':'#eff5ff')
+ if(night){
+  for(let n=0;n<22;n++)rect((n*131)%w,9+(n*47)%85,1.5,1.5,'#8397bc')
+  disc(w*.78,80,20,'#ffe1a4');disc(w*.78+8,74,18,'#1c263c')
+ }else disc(w*.78,80,23,'#ffda86')
  for(let i=0;i<33;i++){
  const x=i*26-(travel*.12)%26,h=12+((i+Math.floor(travel*.12/26))*17)%31
- rect(x,129-h,23,h,'#dce8fa');rect(x+5,124-h,10,6,'#dce8fa')
- for(let j=0;j<3;j++)rect(x+4+j*6,134-h,3,5,'#f3f7ff')
+ rect(x,129-h,23,h,building);rect(x+5,124-h,10,6,building)
+ for(let j=0;j<3;j++)rect(x+4+j*6,134-h,3,5,night?((Math.floor(travel*.12/26)+i+j)%3?'#506180':'#ebc580'):'#f3f7ff')
  }
- rect(0,129,w,39,'#d0def2');rect(0,129,w,2,'#829bbb')
- for(let x=-travel%36;x<w;x+=36)rect(x,148,19,3,light)
+ rect(0,129,w,39,night?'#253047':'#d0def2');rect(0,129,w,2,night?'#697b99':'#829bbb')
+ for(let x=-travel%36;x<w;x+=36)rect(x,148,19,3,night?'#7989a6':light)
  // striped traffic cone
  for(let j=0;j<23;j++){let r=2+Math.floor(j/3);rect(cone+10-r,110+j,2*r,1,j>7&&j<13?light:'#eb623a')}
  rect(cone,133,21,4,ink)
  c.save();c.globalAlpha=.18-y*.0016;c.fillStyle=ink;c.beginPath();c.ellipse(73,138,26-y*.13,3,0,0,Math.PI*2);c.fill();c.restore()
- if(flash>0){c.save();c.globalAlpha=Math.min(1,flash*5);c.font='bold 14px Arial';c.fillStyle='#136249';c.fillText('+1',113,45+flash*40);c.restore()}
+ if(flash>0){c.save();c.globalAlpha=Math.min(1,flash*5);c.font='bold 14px Arial';c.fillStyle=night?'#8bf2b7':'#136249';c.fillText('+1',113,45+flash*40);c.restore()}
  c.save();c.translate(73,Math.round(121-y));c.rotate(-v*.00024);c.translate(-25,16)
  rect(9,-28,30,16,ink);rect(12,-31,24,5,ink);rect(12,-28,24,13,paint)
  rect(13,-25,9,9,light);rect(25,-25,10,9,light);rect(0,-17,50,12,ink);rect(3,-20,41,14,ink);rect(2,-15,46,8,paint);rect(5,-18,37,10,paint);rect(45,-14,4,4,light);rect(18,-35,10,4,ink);rect(20,-34,6,2,paint)
@@ -227,7 +232,7 @@ for(const row of all('article')){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePrint()})
 document.addEventListener('scroll',hidePrint,{passive:true})
 window.addEventListener('resize',hidePrint)
-const passages=all('figure,.tabs,#game,footer')
+const passages=all('.tabs,#game,footer')
 let previousScroll=scrollY
 const chimes=new IntersectionObserver(entries=>{
  const distance=Math.abs(scrollY-previousScroll)
@@ -238,42 +243,3 @@ const chimes=new IntersectionObserver(entries=>{
  previousScroll=scrollY
 },{rootMargin:'0px 0px -15% 0px'})
 passages.forEach(section=>chimes.observe(section))
-
-
-// Pass the cricket ball. A new pass can interrupt one in flight.
-{
- const players=all('.crew button'),ball=$('.crew .ball')
- const reduced=matchMedia('(prefers-reduced-motion: reduce)')
- let holder=5,flight
- function bounce(player,delay=0){
-  if(reduced.matches)return
-  const toy=player.firstElementChild
-  toy.getAnimations().forEach(a=>a.cancel())
-  toy.animate([{}, {transform:'scale(1.15,.84)',offset:.2},
-   {transform:'translateY(-26%) rotate(-9deg) scale(1.12)',offset:.5},{}],
-   {duration:420,delay,easing:'ease-out'})
- }
- players.forEach((player,i)=>{
-  player.addEventListener('pointerenter',e=>{
-   if(e.pointerType==='mouse')bounce(player)
-  })
-  player.addEventListener('click',()=>{
-   const target=i===holder?(i+5)%players.length:i
-   const start=ball.getBoundingClientRect()
-   flight?.cancel()
-   ball.style.left=((target+.5)*100/players.length)+'%'
-   if(!reduced.matches){
-    const end=ball.getBoundingClientRect(),dx=start.x-end.x,dy=start.y-end.y
-    const height=Math.min(end.top-$('figure').getBoundingClientRect().top-4,26+Math.abs(dx)*.14)
-    const duration=320+Math.min(360,Math.abs(dx)*.7)
-    bounce(players[holder])
-    flight=ball.animate(Array.from({length:31},(_,j)=>{
-     const t=j/30
-     return {transform:'translate('+dx*(1-t)+'px,'+(dy*(1-t)-4*height*t*(1-t))+'px) rotate('+(-dx*t*2)+'deg)'}
-    }),{duration})
-    flight.onfinish=()=>{bounce(players[target]);tone(520+target*44,.024,.14)}
-   }
-   holder=target
-  })
- })
-}
