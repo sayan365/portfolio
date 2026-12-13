@@ -1,6 +1,6 @@
 # Sayan Das
 
-Personal portfolio with seven project stories, an interactive signature, a Kolkata taxi game, and optional Web Audio effects.
+Personal portfolio with seven project stories, interactive name and role illustrations, a Kolkata taxi game, and optional Web Audio effects.
 
 ## Run locally
 
@@ -10,9 +10,9 @@ Open index.html in your browser or run `python -m http.server 8000` from this fo
 
 - `index.html` contains the project stories and structured Person data. The stories remain readable with JavaScript disabled.
 - `style.css` handles layout, themes and reduced motion.
-- `main.js` draws the taxi game and signature and handles sound, project tabs and preferences.
+- `main.js` draws the taxi game and handles sound, project tabs and preferences.
 - `llms.txt` and `profile.json` provide the same project information for text readers and agents. Update both when changing project details.
-- `licenses.txt` includes the notices for Geist, IBM Plex Mono, La Belle Aurore, Caveat, Lucide and Simple Icons.
+- `licenses.txt` includes the notices for Geist, IBM Plex Mono, Caveat, Lucide and Simple Icons.
 
 ## Hosting
 

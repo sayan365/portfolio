@@ -47,6 +47,7 @@ let tapped
 for(const a of all('.hint')){
  const tip=a.querySelector('.tip')
  function position(){
+ if(a.closest('.identity'))return
  a.classList.add('measuring');tip.classList.remove('below')
  const b=a.getBoundingClientRect(),x=b.left+b.width/2,w=tip.offsetWidth/2
  tip.style.setProperty('--shift',Math.max(10+w-x,Math.min(innerWidth-10-w-x,0))+'px')
@@ -60,8 +61,9 @@ for(const a of all('.hint')){
  a.onpointerleave=e=>{if(e.pointerType==='mouse'&&!a.matches(':focus-visible'))a.classList.remove('active')}
  a.onfocus=()=>{if(a.matches(':focus-visible'))show()}
  a.onblur=()=>a.classList.remove('active')
- a.onpointerdown=e=>{tapped=e.pointerType==='touch'&&a.tagName==='A'&&!a.classList.contains('active')?a:null}
+ a.onpointerdown=e=>{if(a.closest('.identity')&&e.pointerType==='touch'&&a.classList.contains('active'))a.dataset.dismiss='yes';tapped=e.pointerType==='touch'&&a.tagName==='A'&&!a.classList.contains('active')?a:null}
  a.addEventListener('click',e=>{
+  if(a.dataset.dismiss){delete a.dataset.dismiss;a.classList.remove('active');return}
   if(tapped===a&&e.detail!==0){tapped=null;e.preventDefault();e.stopImmediatePropagation();show();return}
   if(a.tagName==='BUTTON'&&a.id!=='copy')show()
   if(a.id==='copy'){show();a.classList.add('sent');setTimeout(()=>a.classList.remove('sent'),800)}
@@ -163,21 +165,3 @@ new IntersectionObserver(es=>{if(!es[0].isIntersecting)pause()}).observe(play)
 for(let b of all('.colors button'))b.onclick=()=>{paint=b.style.getPropertyValue('--paint');for(let x of all('.colors button'))x.setAttribute('aria-pressed',x===b);draw()}
 window.addEventListener('resize',()=>{pause();fit()});fit();label('Tap or press Space to start')
 document.querySelector('#game').hidden=false;fit()
-const signature=$('h1 .tip')
-const blocks=document.createElement('canvas')
-blocks.width=360;blocks.height=84;signature.prepend(blocks)
-function shuffle(){
- const g=blocks.getContext('2d'),colors=['#fd8c32','#ff629a','#538fff','#57be73','#8562ec','#ffcb28']
- g.clearRect(0,0,360,84)
- const letters=['01111/10000/01110/00001/11110','01110/10001/11111/10001/10001','10001/01010/00100/00100/00100','01110/10001/11111/10001/10001','10001/11001/10101/10011/10001']
- letters.forEach((letter,i)=>letter.split('/').forEach((row,j)=>[...row].forEach((bit,k)=>{
- if(bit==='0')return
- const x=4+i*72+k*12,y=10+j*12
- g.fillStyle=colors[Math.floor(Math.random()*colors.length)];g.fillRect(x,y,12,12)
- g.beginPath();g.moveTo(x,y);g.lineTo(x+5,y-5);g.lineTo(x+17,y-5);g.lineTo(x+12,y);g.fill();g.fillStyle='#ffffff50';g.fill()
- g.beginPath();g.moveTo(x+12,y);g.lineTo(x+17,y-5);g.lineTo(x+17,y+7);g.lineTo(x+12,y+12);g.fillStyle='#20305099';g.fill()
- })))
-}
-shuffle();$('h1 button').addEventListener('pointerenter',shuffle);$('h1 button').addEventListener('click',shuffle)
-
-
