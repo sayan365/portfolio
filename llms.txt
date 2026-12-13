@@ -1,8 +1,8 @@
 # Sayan Das
 
 Full-stack engineer in West Bengal, India. I build developer tools and AI applications.
-Portfolio: https://sayan365.pages.dev/
-Résumé: https://sayan365.pages.dev/Sayan-Das-Resume.pdf
+Portfolio: https://sayanv0.pages.dev/
+Résumé: https://sayanv0.pages.dev/Sayan-Das-Resume.pdf
 Open to full-stack and applied AI roles. Software Development Engineer Intern at AICOSO since August 2025. Leading development of PageSays, a pre-launch website assistant that cites its sources. Fixed reliability issues in an affiliate tool with 900+ active installs and added MCP integrations across e-commerce tools.
 Tools: TypeScript, React, Next.js, Python, FastAPI, PostgreSQL, pgvector
 Bachelor of Computer Applications, Swami Vivekananda University, Kolkata, 2027

@@ -25,3 +25,5 @@ The /activity Pages Function reads the public GitHub contribution calendar and c
 The hover portrait is an AI-stylized version of my Twitter photo. The motorcycle print uses a screenshot of MotoAlbum.
 
 Project previews use captured public demos and public repository screenshots for Mentionish, DealFlow and SmartGallery.
+
+Both Pages projects follow main. The original homepage redirects to https://sayanv0.pages.dev/. Only publish the contact-redacted Sayan-Das-Resume.pdf here.
