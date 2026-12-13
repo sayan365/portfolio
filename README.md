@@ -1,0 +1,19 @@
+# Sayan Das
+
+Personal portfolio with seven project stories, a pixel cat, and optional Web Audio effects.
+
+## Run locally
+
+Open index.html in your browser or run `python -m http.server 8000` from this folder. No build command or environment variables are required.
+
+## Structure
+
+- `index.html` contains the project stories and structured Person data. The stories remain readable with JavaScript disabled.
+- `style.css` handles layout, themes and reduced motion.
+- `main.js` draws the sprites and handles sound, project tabs and preferences.
+- `llms.txt` and `profile.json` provide the same project information for text readers and agents. Update both when changing project details.
+- `licenses.txt` includes the notices for Geist, IBM Plex Mono, Lucide and Simple Icons.
+
+## Hosting
+
+Cloudflare Pages can serve the repository root directly from the main branch.

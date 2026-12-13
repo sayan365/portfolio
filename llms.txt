@@ -1,0 +1,55 @@
+# Sayan Das
+
+I’m a full-stack engineer in West Bengal, India. I build developer tools and AI that helps people get work done.
+Open to full-stack and applied AI roles. Software Development Engineer Intern at AICOSO. Leading development of PageSays, a website assistant that answers questions with citations.
+Bachelor of Computer Applications, Swami Vivekananda University, Kolkata, 2027
+
+- Email: sayandasd90@gmail.com
+- GitHub: https://github.com/sayan365
+- LinkedIn: https://www.linkedin.com/in/sayan360
+
+## Selected work
+
+### Deplozen
+Deploy from GitHub and keep coding agents running when you disconnect.
+I wanted my coding agent to keep working through a power cut. I built a cloud workspace that keeps terminal sessions running after I disconnect. Push a commit and it builds a Dockerfile, deploys to Kubernetes and routes traffic to a subdomain. If the build fails, AI Doctor explains what broke and suggests a fix.
+Docker · Kubernetes · Traefik · WebSockets
+https://youtu.be/cY_RReEFRBk
+
+### Mentionish
+Spot people looking for your product on Reddit and Hacker News.
+A mention of a competitor can be a buying signal or just a passing comment. Mentionish explains why a conversation looks promising and drafts a reply for you to review. The ranking rules matched all 24 test cases with fixed model scores.
+TypeScript · Local-first · AI classification
+https://github.com/sayan365/mentionish
+
+### SmartGallery
+Find yourself in a wedding album with a single selfie.
+I tested this on a real wedding album. Celery indexes photos from Google Drive, InsightFace turns faces into vectors, and Supabase searches for the closest matches. A separate local test with 10,000 synthetic vectors measured 64 ms median query time.
+Python · Celery · InsightFace · pgvector
+https://github.com/sayan365/smartgallery
+
+## Playground
+
+### MotoAlbum
+Flip through an illustrated collection of motorcycles.
+A digital motorcycle album for exploring bikes by decade, brand, country or price. Try the timeline to see how the silhouettes change over the years.
+Motorcycles · Interactive collection
+https://motoalbum.sayanv0.workers.dev/
+
+### Kahaan
+A neighbourhood guide for the little emergencies in Kolkata.
+Where’s the closest toilet? Where can I recycle a broken phone? Kahaan maps these everyday places in central Kolkata and lets neighbours confirm or correct the listings.
+Local maps · Multilingual search
+https://github.com/sayan365/kahaan
+
+### Plant Identifier
+Give that mystery plant on your windowsill a name.
+Take a photo or upload one. The app sends it to a plant identification service and shows you what species it might be.
+React · Next.js · Image recognition
+https://github.com/sayan365/Plant-Identifier
+
+### LocalMind
+An Android assistant that keeps conversations on your phone.
+I wanted to see what a small language model could do without sending personal conversations to a server. This early Android build runs chat locally and asks permission before acting.
+Android · On-device AI
+https://github.com/sayan365/localmind

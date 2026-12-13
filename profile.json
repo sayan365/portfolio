@@ -1,0 +1,62 @@
+{
+  "name": "Sayan Das",
+  "role": "Full-stack and applied AI engineer",
+  "location": "West Bengal, India",
+  "email": "sayandasd90@gmail.com",
+  "github": "https://github.com/sayan365",
+  "linkedin": "https://www.linkedin.com/in/sayan360",
+  "availability": "Open to full-stack and applied AI roles",
+  "current": "Software Development Engineer Intern at AICOSO. Leading development of PageSays, a website assistant that answers questions with citations.",
+  "education": "Bachelor of Computer Applications, Swami Vivekananda University, Kolkata, 2027",
+  "projects": [
+    {
+      "name": "Deplozen",
+      "summary": "Deploy from GitHub and keep coding agents running when you disconnect.",
+      "story": "I wanted my coding agent to keep working through a power cut. I built a cloud workspace that keeps terminal sessions running after I disconnect. Push a commit and it builds a Dockerfile, deploys to Kubernetes and routes traffic to a subdomain. If the build fails, AI Doctor explains what broke and suggests a fix.",
+      "stack": "Docker · Kubernetes · Traefik · WebSockets",
+      "url": "https://youtu.be/cY_RReEFRBk"
+    },
+    {
+      "name": "Mentionish",
+      "summary": "Spot people looking for your product on Reddit and Hacker News.",
+      "story": "A mention of a competitor can be a buying signal or just a passing comment. Mentionish explains why a conversation looks promising and drafts a reply for you to review. The ranking rules matched all 24 test cases with fixed model scores.",
+      "stack": "TypeScript · Local-first · AI classification",
+      "url": "https://github.com/sayan365/mentionish"
+    },
+    {
+      "name": "SmartGallery",
+      "summary": "Find yourself in a wedding album with a single selfie.",
+      "story": "I tested this on a real wedding album. Celery indexes photos from Google Drive, InsightFace turns faces into vectors, and Supabase searches for the closest matches. A separate local test with 10,000 synthetic vectors measured 64 ms median query time.",
+      "stack": "Python · Celery · InsightFace · pgvector",
+      "url": "https://github.com/sayan365/smartgallery"
+    },
+    {
+      "name": "MotoAlbum",
+      "summary": "Flip through an illustrated collection of motorcycles.",
+      "story": "A digital motorcycle album for exploring bikes by decade, brand, country or price. Try the timeline to see how the silhouettes change over the years.",
+      "stack": "Motorcycles · Interactive collection",
+      "url": "https://motoalbum.sayanv0.workers.dev/"
+    },
+    {
+      "name": "Kahaan",
+      "summary": "A neighbourhood guide for the little emergencies in Kolkata.",
+      "story": "Where’s the closest toilet? Where can I recycle a broken phone? Kahaan maps these everyday places in central Kolkata and lets neighbours confirm or correct the listings.",
+      "stack": "Local maps · Multilingual search",
+      "url": "https://github.com/sayan365/kahaan"
+    },
+    {
+      "name": "Plant Identifier",
+      "summary": "Give that mystery plant on your windowsill a name.",
+      "story": "Take a photo or upload one. The app sends it to a plant identification service and shows you what species it might be.",
+      "stack": "React · Next.js · Image recognition",
+      "url": "https://github.com/sayan365/Plant-Identifier"
+    },
+    {
+      "name": "LocalMind",
+      "summary": "An Android assistant that keeps conversations on your phone.",
+      "story": "I wanted to see what a small language model could do without sending personal conversations to a server. This early Android build runs chat locally and asks permission before acting.",
+      "stack": "Android · On-device AI",
+      "url": "https://github.com/sayan365/localmind"
+    }
+  ]
+}
