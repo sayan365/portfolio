@@ -4,8 +4,19 @@ clock();setInterval(clock,15000)
 document.querySelector('nav').hidden=false
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},get=k=>{try{return localStorage.getItem(k)}catch{}}
 function theme(on){document.documentElement.classList.toggle('dark',on);$('#theme').setAttribute('aria-pressed',on)}
-theme(get('mode')==='night')
-$('#theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);draw();save('mode',dark?'night':'day')}
+theme(document.documentElement.classList.contains('dark'))
+systemTheme.addEventListener('change',event=>{
+ if(!followsSystem())return
+ theme(event.matches)
+ draw()
+})
+$('#theme').onclick=()=>{
+ const dark=!document.documentElement.classList.contains('dark')
+ themeChoice=dark?'night':'day'
+ theme(dark)
+ draw()
+ save('mode',themeChoice)
+}
 const sfx=audioKit.play
 document.addEventListener('click',e=>{
  const control=e.target.closest('summary,a,button')

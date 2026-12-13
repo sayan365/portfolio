@@ -19,7 +19,7 @@ Open index.html in your browser or run `python -m http.server 8000` from this fo
 
 Cloudflare Pages can serve the repository root directly from the main branch.
 
-Light mode is the default. The game score, layout, sound and colour theme preferences stay in local storage.
+The portfolio follows the system colour scheme until the visitor chooses a theme manually. The game score, layout, sound and colour theme preferences stay in local storage.
 The /activity Pages Function reads the public GitHub contribution calendar and caches it for six hours. calendar.json and the embedded snapshot keep a dated graph available offline or during upstream failures. No access token is required.
 
 The hover portrait is an AI-stylized version of my Twitter photo. The motorcycle print uses a screenshot of MotoAlbum.
