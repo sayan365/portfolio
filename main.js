@@ -4,24 +4,25 @@ clock();setInterval(clock,15000)
 document.querySelector('nav').hidden=false
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},get=k=>{try{return localStorage.getItem(k)}catch{}}
 function theme(on){document.documentElement.classList.toggle('dark',on);$('#theme').setAttribute('aria-pressed',on)}
-theme(get('mode')?get('mode')==='night':matchMedia('(prefers-color-scheme:dark)').matches)
+theme(get('mode')==='night')
 $('#theme').onclick=()=>{const dark=!document.documentElement.classList.contains('dark');theme(dark);draw();save('mode',dark?'night':'day')}
-let sound=false,ctx
-function tone(freq,volume=.043,duration=.1,delay=0){
- if(!sound||!window.AudioContext)return
- ctx??=new AudioContext()
- if(ctx.state==='suspended')ctx.resume()
- const t=ctx.currentTime+delay,o=ctx.createOscillator(),g=ctx.createGain()
- o.frequency.value=freq;o.frequency.exponentialRampToValueAtTime(freq*.79,t+duration);g.gain.setValueAtTime(.0001,t)
- g.gain.exponentialRampToValueAtTime(volume,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+duration)
- o.connect(g).connect(ctx.destination);o.start(t);o.stop(t+duration)
-}
-$('#sound').onclick=e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.title=sound?'Mute sound effects':'Enable sound effects';tone(800,.04,.16,.06)}
-document.addEventListener('click',e=>{if(e.target.closest('summary,a,button')&&!e.target.closest('#play'))tone(e.target.closest('summary')?550:425)})
+const sfx=audioKit.play
+document.addEventListener('click',e=>{
+ const control=e.target.closest('summary,a,button')
+ if(!control||control.closest('#sound,#play,#copy,#copyAll,.west'))return
+ if(control.matches('summary'))return sfx(control.parentElement.open?'close':'open')
+ if(control.matches('#theme'))return sfx(document.documentElement.classList.contains('dark')?'night':'day')
+ if(control.dataset.view)return sfx(control.dataset.view)
+ if(control.matches('#machine,#person'))return sfx(control.id)
+ if(control.closest('.tabs'))return sfx(control.getAttribute('aria-controls')==='group1'?'next':'back')
+ if(control.closest('.colors'))return sfx('paint')
+ if(control.matches('.hint')&&(e.detail===0||e.pointerType==='touch'))return sfx(control.classList[1])
+ sfx('link')
+})
 let timeout
 function notice(msg){$('#notice').textContent=msg;clearTimeout(timeout);timeout=setTimeout(()=>$('#notice').textContent='',1800)}
 const email=$('footer a').href.slice(7)
-async function copy(value,message){try{await navigator.clipboard.writeText(value);notice(message);tone(832,.035,.14,.06)}catch{window.prompt('Copy this text',value)}}
+async function copy(value,message){try{await navigator.clipboard.writeText(value);notice(message);sfx('copy')}catch{window.prompt('Copy this text',value)}}
 $('#copy').onclick=()=>copy(email,'Email address copied')
 $('#copyAll').onclick=()=>copy($('#text pre').textContent,'Profile copied')
 const calendar=$('#calendar')
@@ -57,19 +58,19 @@ for(const a of all('.hint')){
   for(const other of all('.hint.active'))if(other!==a)other.classList.remove('active')
   position();a.classList.add('active')
  }
- a.onpointerenter=e=>{if(e.pointerType==='mouse'){show();tone(750+all('.hint').indexOf(a)*42,.015,.06)}}
+ a.onpointerenter=e=>{if(e.pointerType==='mouse'){show();sfx(a.classList[1],true)}}
  a.onpointerleave=e=>{if(e.pointerType==='mouse'&&!a.matches(':focus-visible'))a.classList.remove('active')}
  a.onfocus=()=>{if(a.matches(':focus-visible'))show()}
  a.onblur=()=>{if(!a.closest('.identity')||!matchMedia('(pointer:coarse)').matches)a.classList.remove('active')}
  a.onpointerdown=e=>{if(a.closest('.identity')&&e.pointerType==='touch'&&a.classList.contains('active'))a.dataset.dismiss='yes';tapped=e.pointerType==='touch'&&a.tagName==='A'&&!a.classList.contains('active')?a:null}
  a.addEventListener('click',e=>{
   if(a.dataset.dismiss){delete a.dataset.dismiss;a.classList.remove('active');return}
-  if(tapped===a&&e.detail!==0){tapped=null;e.preventDefault();e.stopImmediatePropagation();show();return}
+  if(tapped===a&&e.detail!==0){tapped=null;e.preventDefault();e.stopImmediatePropagation();show();sfx(a.classList[1]);return}
   if(a.matches('.west')){
    const punched=a.classList.contains('active')&&a.getAttribute('aria-pressed')==='true'
    a.setAttribute('aria-pressed',String(!punched))
    a.setAttribute('aria-label',punched?'West Bengal, punch a Kolkata tram ticket':'West Bengal. Nomoshkar! Hello from Kolkata. Reset ticket')
-   if(!punched){tone(245,.04,.05);tone(920,.025,.13,.075)}
+   sfx(punched?'west':'punch')
   }
   if(a.tagName==='BUTTON'&&a.id!=='copy')show()
   if(a.id==='copy'){show();a.classList.add('sent');setTimeout(()=>a.classList.remove('sent'),800)}
@@ -166,7 +167,7 @@ function label(s){
 function pause(){if(phase==='run'){phase='paused';cancelAnimationFrame(frame);label('Paused · Tap to resume')}}
 function lift(){
  // Advance the first few pixels synchronously so a press is visible before release.
- y=6;v=547;buffer=0;draw();tone(680,.047,.12)
+ y=6;v=547;buffer=0;draw();sfx('jump')
 }
 function step(t){
  if(phase!=='run')return
@@ -184,12 +185,12 @@ function step(t){
  draw()
  const dx=Math.abs(cone+10-73)
  if(dx<26&&y<Math.min(22,(26-dx)*3)){
-  phase='over';tone(160,.06,.28);label('Score '+score+' · Play again');return
+  phase='over';sfx('crash');label('Score '+score+' · Play again');return
  }
  if(!passed&&cone+20<48){
   passed=true;score++;flash=.36
   if(score>best){best=score;save('taxi-best',best)}
-  label('');tone(984);if(score%5===0&&score<=25)tone(1250,.04,.18,.09)
+  label('');sfx(score%5===0&&score<=25?'level':'score')
  }
  if(cone< -22){cone=w+Math.random()*45;passed=false}
  frame=requestAnimationFrame(step)
@@ -216,14 +217,7 @@ document.querySelector('#game').hidden=false;fit()
 
 // Project prints sit outside the reading column on wider screens.
 const peek=$('#peek')
-let showing,previewTimer,lastNote=-Infinity
-const pitches=[392,440,523,587,659,784]
-function note(index,volume=.012){
- const t=performance.now()
- if(!sound||phase==='run'||t-lastNote<210)return
- lastNote=t
- tone(pitches[index%pitches.length],volume,.18)
-}
+let showing,previewTimer
 function hidePrint(){
  clearTimeout(previewTimer)
  showing=null
@@ -232,7 +226,7 @@ function hidePrint(){
 function showPrint(row,keyboard=false){
  hidePrint()
  if(row.querySelector('details').open)return
- if(document.documentElement.classList.contains('gallery')){note(all('article').indexOf(row));return}
+ if(document.documentElement.classList.contains('gallery')){sfx(row.id,true);return}
  const src=row.dataset.shot
  if(!src&&row.id!=='deplozen')return
  showing=row
@@ -262,7 +256,7 @@ function showPrint(row,keyboard=false){
   const y=side?r.top+(r.height-h)/2:r.top>h+24?r.top-h-14:r.bottom+15
   peek.style.left=x+'px'
   peek.style.top=Math.max(12,Math.min(y,innerHeight-h-13))+'px'
-  note(all('article').indexOf(row))
+  sfx(row.id,true)
  },keyboard?0:115)
 }
 for(const row of all('article')){
@@ -276,13 +270,15 @@ for(const row of all('article')){
 document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePrint()})
 document.addEventListener('scroll',hidePrint,{passive:true})
 window.addEventListener('resize',hidePrint)
+// A single quiet page rustle on crossing a section, never a continuous scroll loop.
 const passages=all('.tabs,#game,footer')
-let previousScroll=scrollY
+let previousScroll=scrollY, lastRustle=-Infinity
 const chimes=new IntersectionObserver(entries=>{
  const distance=Math.abs(scrollY-previousScroll)
- if(distance>80&&$('#text').hidden){
-  const item=entries.find(entry=>entry.isIntersecting)
-  if(item)note(passages.indexOf(item)+1,.009)
+ const now=performance.now()
+ if(distance>80&&$('#text').hidden&&phase!=='run'&&now-lastRustle>1100&&entries.some(e=>e.isIntersecting)){
+  sfx(scrollY>previousScroll?'next':'back',true)
+  lastRustle=now
  }
  previousScroll=scrollY
 },{rootMargin:'0px 0px -15% 0px'})

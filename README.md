@@ -10,7 +10,8 @@ Open index.html in your browser or run `python -m http.server 8000` from this fo
 
 - `index.html` contains the project stories and structured Person data. The stories remain readable with JavaScript disabled.
 - `style.css` handles layout, themes and reduced motion.
-- `main.js` draws the taxi game and handles sound, project tabs and preferences.
+- `main.js` draws the taxi game and handles project tabs and preferences.
+- `sound.js` synthesizes interaction sounds with Web Audio. Sound is enabled by default where allowed, and mute is saved locally.
 - `llms.txt` and `profile.json` provide the same project information for text readers and agents. Update both when changing project details.
 - `licenses.txt` includes the notices for Geist, IBM Plex Mono, Caveat, Lucide and Simple Icons.
 
@@ -18,7 +19,7 @@ Open index.html in your browser or run `python -m http.server 8000` from this fo
 
 Cloudflare Pages can serve the repository root directly from the main branch.
 
-The Kolkata riverside illustration was generated for this portfolio. The game score and colour theme stay in local storage.
+Light mode is the default. The game score, layout, sound and colour theme preferences stay in local storage.
 The /activity Pages Function reads the public GitHub contribution calendar and caches it for six hours. calendar.json and the embedded snapshot keep a dated graph available offline or during upstream failures. No access token is required.
 
 The hover portrait is an AI-stylized version of my Twitter photo. The motorcycle print uses a screenshot of MotoAlbum.
