@@ -239,3 +239,41 @@ const chimes=new IntersectionObserver(entries=>{
 },{rootMargin:'0px 0px -15% 0px'})
 passages.forEach(section=>chimes.observe(section))
 
+
+// Pass the cricket ball. A new pass can interrupt one in flight.
+{
+ const players=all('.crew button'),ball=$('.crew .ball')
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ let holder=5,flight
+ function bounce(player,delay=0){
+  if(reduced.matches)return
+  const toy=player.firstElementChild
+  toy.getAnimations().forEach(a=>a.cancel())
+  toy.animate([{}, {transform:'scale(1.15,.84)',offset:.2},
+   {transform:'translateY(-26%) rotate(-9deg) scale(1.12)',offset:.5},{}],
+   {duration:420,delay,easing:'ease-out'})
+ }
+ players.forEach((player,i)=>{
+  player.addEventListener('pointerenter',e=>{
+   if(e.pointerType==='mouse')bounce(player)
+  })
+  player.addEventListener('click',()=>{
+   const target=i===holder?(i+5)%players.length:i
+   const start=ball.getBoundingClientRect()
+   flight?.cancel()
+   ball.style.left=((target+.5)*100/players.length)+'%'
+   if(!reduced.matches){
+    const end=ball.getBoundingClientRect(),dx=start.x-end.x,dy=start.y-end.y
+    const height=Math.min(end.top-$('figure').getBoundingClientRect().top-4,26+Math.abs(dx)*.14)
+    const duration=320+Math.min(360,Math.abs(dx)*.7)
+    bounce(players[holder])
+    flight=ball.animate(Array.from({length:31},(_,j)=>{
+     const t=j/30
+     return {transform:'translate('+dx*(1-t)+'px,'+(dy*(1-t)-4*height*t*(1-t))+'px) rotate('+(-dx*t*2)+'deg)'}
+    }),{duration})
+    flight.onfinish=()=>{bounce(players[target]);tone(520+target*44,.024,.14)}
+   }
+   holder=target
+  })
+ })
+}
