@@ -1,6 +1,6 @@
 # Sayan Das
 
-Personal portfolio with seven project stories, interactive name and role illustrations, a Kolkata taxi game, and optional Web Audio effects.
+Personal portfolio with eleven project stories, interactive name and role illustrations, a Kolkata taxi game, and optional Web Audio effects.
 
 ## Run locally
 
@@ -22,3 +22,5 @@ The Kolkata riverside illustration was generated for this portfolio. The game sc
 The /activity Pages Function reads the public GitHub contribution calendar and caches it for six hours. calendar.json and the embedded snapshot keep a dated graph available offline or during upstream failures. No access token is required.
 
 The hover portrait is an AI-stylized version of my Twitter photo. The motorcycle print uses a screenshot of MotoAlbum.
+
+Project previews use captured public demos and public repository screenshots for Mentionish, DealFlow and SmartGallery.

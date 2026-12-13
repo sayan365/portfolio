@@ -165,3 +165,77 @@ new IntersectionObserver(es=>{if(!es[0].isIntersecting)pause()}).observe(play)
 for(let b of all('.colors button'))b.onclick=()=>{paint=b.style.getPropertyValue('--paint');for(let x of all('.colors button'))x.setAttribute('aria-pressed',x===b);draw()}
 window.addEventListener('resize',()=>{pause();fit()});fit();label('Tap or press Space to start')
 document.querySelector('#game').hidden=false;fit()
+
+// Project prints sit outside the reading column on wider screens.
+const peek=$('#peek')
+let showing,previewTimer,lastNote=-Infinity
+const pitches=[392,440,523,587,659,784]
+function note(index,volume=.012){
+ const t=performance.now()
+ if(!sound||phase==='run'||t-lastNote<210)return
+ lastNote=t
+ tone(pitches[index%pitches.length],volume,.18)
+}
+function hidePrint(){
+ clearTimeout(previewTimer)
+ showing=null
+ peek.hidden=true
+}
+function showPrint(row,keyboard=false){
+ hidePrint()
+ if(row.querySelector('details').open)return
+ const src=row.dataset.shot
+ if(!src&&row.id!=='deplozen')return
+ showing=row
+ previewTimer=setTimeout(async()=>{
+  if(src){
+   const image=peek.querySelector('img')
+   peek.className=''
+   image.src=src
+   try{await image.decode()}catch{return}
+   if(showing!==row)return
+   peek.querySelector('b').textContent=row.querySelector('strong').textContent
+  }else{
+   peek.className='replay'
+   if(!peek.querySelector('.deplozen')){
+    const replay=document.createElement('div')
+    replay.className='deplozen active'
+    replay.append($('#jump .tip').cloneNode(true))
+    peek.append(replay)
+   }
+  }
+  const r=row.querySelector('summary').getBoundingClientRect()
+  if(r.bottom<0||r.top>innerHeight)return hidePrint()
+  peek.hidden=false
+  const w=peek.offsetWidth,h=peek.offsetHeight
+  const side=innerWidth-r.right>w+35
+  const x=side?r.right+19:Math.max(14,r.right-w-9)
+  const y=side?r.top+(r.height-h)/2:r.top>h+24?r.top-h-14:r.bottom+15
+  peek.style.left=x+'px'
+  peek.style.top=Math.max(12,Math.min(y,innerHeight-h-13))+'px'
+  note(all('article').indexOf(row))
+ },keyboard?0:115)
+}
+for(const row of all('article')){
+ const summary=row.querySelector('summary')
+ summary.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')showPrint(row)})
+ summary.addEventListener('pointerleave',()=>{if(showing===row)hidePrint()})
+ summary.addEventListener('focus',()=>{if(summary.matches(':focus-visible'))showPrint(row,true)})
+ summary.addEventListener('blur',hidePrint)
+ summary.addEventListener('click',hidePrint)
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePrint()})
+document.addEventListener('scroll',hidePrint,{passive:true})
+window.addEventListener('resize',hidePrint)
+const passages=all('figure,.tabs,#game,footer')
+let previousScroll=scrollY
+const chimes=new IntersectionObserver(entries=>{
+ const distance=Math.abs(scrollY-previousScroll)
+ if(distance>80&&$('#text').hidden){
+  const item=entries.find(entry=>entry.isIntersecting)
+  if(item)note(passages.indexOf(item)+1,.009)
+ }
+ previousScroll=scrollY
+},{rootMargin:'0px 0px -15% 0px'})
+passages.forEach(section=>chimes.observe(section))
+
