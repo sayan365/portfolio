@@ -81,9 +81,46 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){for(let a of all('.
 
 function mode(on){$('#human').hidden=on;$('#text').hidden=!on;$('#machine').setAttribute('aria-pressed',on);$('#person').setAttribute('aria-pressed',!on);if(on)pause()}
 $('#machine').onclick=()=>mode(true);$('#person').onclick=()=>mode(false)
-const tabs=all('.tabs button')
+const tabs=all('.tabs > button')
 function select(i){tabs.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);$('#group'+j).hidden=i!==j})}
 tabs.forEach((b,i)=>b.onclick=()=>select(i));select(0);$('.tabs').hidden=false
+
+// Both layouts share the same native details and project links.
+const layoutButtons=all('.layouts button')
+function setLayout(view){
+ document.documentElement.classList.toggle('gallery',view==='grid')
+ layoutButtons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.view===view))
+}
+layoutButtons.forEach(b=>b.onclick=()=>{
+ hidePrint()
+ setLayout(b.dataset.view)
+ save('project-view',b.dataset.view)
+})
+setLayout(get('project-view')==='list'?'list':'grid')
+
+const replays={
+ deplozen:'<span class="bar"><i></i> Deplozen <em>main</em></span><span class="build"><span>$ git push origin main</span><span>Missing dependency · fastapi</span></span><span class="fix">AI Doctor → Add fastapi to requirements.txt</span><span class="running">● Workspace running</span>',
+ localmind:'<span class="bar"><i></i> LocalMind <em>Offline</em></span><span class="ask">Can you work in airplane mode?</span><span class="answer">Yes. I run on your phone.</span>'
+}
+for(const row of all('article')){
+ const mascot=row.querySelector('.mascot')
+ const tile=document.createElement('span')
+ tile.className='tile'
+ tile.setAttribute('aria-hidden','true')
+ mascot.replaceWith(tile)
+ tile.append(mascot)
+ const preview=document.createElement('span')
+ preview.className='cover'
+ if(row.dataset.shot){
+  const shot=row.querySelector('.story img').cloneNode()
+  shot.alt=''
+  preview.append(shot)
+ }else{
+  preview.classList.add('simulation')
+  preview.innerHTML=replays[row.id]
+ }
+ tile.append(preview)
+}
 
 if(location.hash==='#deplozen')$('#deplozen details').open=true
 
@@ -195,6 +232,7 @@ function hidePrint(){
 function showPrint(row,keyboard=false){
  hidePrint()
  if(row.querySelector('details').open)return
+ if(document.documentElement.classList.contains('gallery')){note(all('article').indexOf(row));return}
  const src=row.dataset.shot
  if(!src&&row.id!=='deplozen')return
  showing=row
