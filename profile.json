@@ -11,8 +11,8 @@
   "projects": [
     {
       "name": "Deplozen",
-      "summary": "Deploy from GitHub and keep coding agents running when you disconnect.",
-      "story": "I wanted my coding agent to keep working through a power cut. I built a cloud workspace that keeps terminal sessions running after I disconnect. Push a commit and it builds a Dockerfile, deploys to Kubernetes and routes traffic to a subdomain. If the build fails, AI Doctor explains what broke and suggests a fix.",
+      "summary": "GitHub deployments, AI debugging and persistent cloud workspaces.",
+      "story": "A power cut used to interrupt my coding agent. In Deplozen, the agent runs in a persistent cloud workspace. I can close my laptop and reconnect to the same terminal later. A GitHub push triggers Dockerfile generation, deployment to Kubernetes and routing to a subdomain. If a build fails, AI Doctor reads the logs and source code, explains the problem and writes a prompt I can give my coding agent. Pushing the fix triggers a new deployment.",
       "stack": "Docker · Kubernetes · Traefik · WebSockets",
       "url": "https://youtu.be/cY_RReEFRBk"
     },

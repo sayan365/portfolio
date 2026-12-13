@@ -13,8 +13,8 @@ Bachelor of Computer Applications, Swami Vivekananda University, Kolkata, 2027
 ## Selected work
 
 ### Deplozen
-Deploy from GitHub and keep coding agents running when you disconnect.
-I wanted my coding agent to keep working through a power cut. I built a cloud workspace that keeps terminal sessions running after I disconnect. Push a commit and it builds a Dockerfile, deploys to Kubernetes and routes traffic to a subdomain. If the build fails, AI Doctor explains what broke and suggests a fix.
+GitHub deployments, AI debugging and persistent cloud workspaces.
+A power cut used to interrupt my coding agent. In Deplozen, the agent runs in a persistent cloud workspace. I can close my laptop and reconnect to the same terminal later. A GitHub push triggers Dockerfile generation, deployment to Kubernetes and routing to a subdomain. If a build fails, AI Doctor reads the logs and source code, explains the problem and writes a prompt I can give my coding agent. Pushing the fix triggers a new deployment.
 Docker · Kubernetes · Traefik · WebSockets
 https://youtu.be/cY_RReEFRBk
 

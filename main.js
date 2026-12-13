@@ -77,7 +77,7 @@ $('#machine').onclick=()=>mode(true);$('#person').onclick=()=>mode(false)
 const tabs=all('.tabs button')
 function select(i){tabs.forEach((b,j)=>{b.setAttribute('aria-pressed',i===j);$('#group'+j).hidden=i!==j})}
 tabs.forEach((b,i)=>b.onclick=()=>select(i));select(0);$('.tabs').hidden=false
-$('#jump').onclick=()=>{select(0);$('#deplozen details').open=true}
+
 if(location.hash==='#deplozen')$('#deplozen details').open=true
 
 // Kolkata Dash. All distances and speeds use the same logical canvas units.

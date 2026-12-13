@@ -92,9 +92,6 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
 .pagesays svg{width:14px;height:14px}
 .pagesays .tip>span{display:none;position:absolute;bottom:18px;left:21px}
 .pagesays i{display:inline-block;margin-right:4px;width:6px;height:6px;background:var(--blue);border-radius:50%}
-.deplozen .tip{background:#171e2a;color:white;font:13px Plex;display:block;width:204px}
-.deplozen i{display:block;width:100%;margin:10px 0 7px;height:3px;background:#6cdda5;transform-origin:left}
-.deplozen small{color:#80eebf;font:12px Plex}
 .github .tip{display:block;width:min(370px,92vw);max-width:none}
 .github svg{width:18px;height:18px;margin-right:7px;color:var(--ink)}
 #calendar{display:grid;gap:1px;margin:12px 0 8px;grid-template-rows:repeat(7,1fr)}
@@ -123,8 +120,6 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
  .west.active .tip{animation:postcard .42s}
  .pagesays.active small{animation:reply .26s .67s backwards}
  .pagesays.active .tip>span{display:block;animation:dots .65s forwards}
- .deplozen.active i{animation:load .75s both}
- .deplozen.active small{animation:reply .2s .73s backwards}
  .github.active i{animation:fill .24s var(--delay) backwards}
  .twitter.active svg{animation:turn .46s}
  .twitter.active b{animation:reply .28s .1s backwards}
@@ -138,7 +133,6 @@ h2{font-size:18px;color:var(--ink);font-weight:570;letter-spacing:-.035em}
  @keyframes postcard{from{rotate:-13deg;scale:.75}75%{rotate:4deg}to{rotate:-2deg}}
  @keyframes reply{from{transform:translateY(5px);opacity:0}}
  @keyframes dots{0%,45%{opacity:.55}25%,60%{opacity:1}100%{opacity:0}}
- @keyframes load{from{transform:scaleX(0)}50%{transform:scaleX(.55)}}
  @keyframes fill{from{transform:scale(.1);opacity:.1}}
  @keyframes turn{from{transform:rotate(-120deg) scale(.5)}}
  @keyframes bounce{from{transform:translateY(-15px)}40%{transform:translateY(3px)}65%{transform:translateY(-5px)}}
@@ -212,3 +206,35 @@ html{overflow-x:clip}.motorcycles.active .tip{overflow:visible}.hint:not(.active
 @keyframes develop{from{transform:translateY(12px) rotate(4deg) scale(.84);opacity:0}}
 }
 .motorcycles.active .tip{pointer-events:auto}.motorcycles .tip:before{content:"";position:absolute;inset:-18px 0;z-index:-1}
+.deplozen .tip{width:min(312px,92vw);max-width:none;display:block;padding:0;overflow:visible;background:#171c28;border:1px solid #313743;color:#f5f7ff;font:14px/1.45 Geist;box-shadow:0 10px 25px #19213b30}
+.demoTitle,.deployLine,.workLine,.continuity,.diagnosis b,.agentState{display:flex;align-items:center;gap:7px}
+.deplozen .tip svg{color:inherit;width:16px;height:16px}
+.demoTitle{font-weight:570;padding:10px 14px;border-bottom:1px solid #343947}
+.demoTitle em{margin-left:auto;font:11px Plex;color:#b1bbcf}
+.flow{display:block;padding:12px 14px;border-bottom:1px solid #343947}
+.deployLine,.continuity{font:12px/1.5 Plex;color:#bfc9da}
+.stage,.connection{display:grid}
+.stage{margin-left:auto;justify-items:end}
+.stage span,.connection span{grid-area:1/1;opacity:0}
+.stage span:first-child{color:#ffad99}
+.stage span:last-child,.connection span:last-child{opacity:1}
+.stage span:last-child,.agentState{color:#7ee2b1}
+.diagnosis{display:block;margin-top:10px;border-left:2px solid #a195f9;padding-left:9px}
+.diagnosis b{font-size:13px;color:#c5baff}
+.diagnosis>span{font:12px Plex;display:block;margin-top:3px}
+.workLine{margin:12px 14px 6px}
+.continuity{margin:0 14px 14px;justify-content:space-between}
+.agentState i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px #7ee2b116}
+@media(prefers-reduced-motion:no-preference){
+.deplozen.active .stage span:first-child{animation:depart .18s 1.65s backwards}
+.deplozen.active .stage span:nth-child(2){animation:midstage 1s 1.84s both}
+.deplozen.active .stage span:last-child{animation:reply .22s 2.86s backwards}
+.deplozen.active .diagnosis{animation:reply .32s .3s backwards}
+.deplozen.active .connection span:first-child{animation:depart .18s .8s backwards}
+.deplozen.active .connection span:last-child{animation:reply .24s 1s backwards}
+.deplozen.active .agentState i{animation:pulse .78s ease-in-out 5}
+@keyframes depart{from{opacity:1}to{opacity:0}}
+@keyframes midstage{0%,100%{opacity:0}20%,80%{opacity:1}}
+@keyframes pulse{50%{opacity:.55;scale:1.3}}
+}
+
