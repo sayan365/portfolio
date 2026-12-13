@@ -62,7 +62,7 @@ for(const a of all('.hint')){
  a.onpointerleave=e=>{if(e.pointerType==='mouse'&&!a.matches(':focus-visible'))a.classList.remove('active')}
  a.onfocus=()=>{if(a.matches(':focus-visible'))show()}
  a.onblur=()=>{if(!a.closest('.identity')||!matchMedia('(pointer:coarse)').matches)a.classList.remove('active')}
- a.onpointerdown=e=>{if(a.closest('.identity')&&e.pointerType==='touch'&&a.classList.contains('active'))a.dataset.dismiss='yes';tapped=e.pointerType==='touch'&&a.tagName==='A'&&!a.classList.contains('active')?a:null}
+ a.onpointerdown=e=>{if(a.matches('.identity .hint,.bio')&&e.pointerType==='touch'&&a.classList.contains('active'))a.dataset.dismiss='yes';tapped=e.pointerType==='touch'&&a.tagName==='A'&&!a.classList.contains('active')?a:null}
  a.addEventListener('click',e=>{
   if(a.dataset.dismiss){delete a.dataset.dismiss;a.classList.remove('active');return}
   if(tapped===a&&e.detail!==0){tapped=null;e.preventDefault();e.stopImmediatePropagation();show();sfx(a.classList[1]);return}

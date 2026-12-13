@@ -105,6 +105,10 @@ const audioKit = (() => {
  }
  function leaf(){air(1400,4800,.16,.066,0,.034);air(4800,1100,.17,.048,.074,.021)}
  const effects={
+  college:()=>{leaf();air(3600,2100,.14,.052,.12,.027)},
+  office:()=>{wood(350);wood(540,.13)},
+  frontend:()=>{keys(2,.047,605);wood(855,.15)},
+  backend:()=>{glide(330,595,.18,.039);pluck(494,.14,.042)},
   who:()=>{air(500,3700,.22,.089,0,.06);wood(340,.09)},
   layers:()=>[330,495,660].forEach((f,i)=>wood(f,i*.055)),
   engineer:()=>keys(5,.029,310),

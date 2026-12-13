@@ -6,8 +6,9 @@
   "github": "https://github.com/sayan365",
   "linkedin": "https://www.linkedin.com/in/sayan360",
   "availability": "Open to full-stack and applied AI roles",
-  "current": "Software Development Engineer Intern at AICOSO. Leading development of PageSays, a website assistant that answers questions with citations.",
+  "current": "Software Development Engineer Intern at AICOSO since August 2025. Leading development of PageSays, a pre-launch website assistant that cites its sources. Fixed reliability issues in an affiliate tool with 900+ active installs and added MCP integrations across e-commerce tools.",
   "education": "Bachelor of Computer Applications, Swami Vivekananda University, Kolkata, 2027",
+  "skills": ["TypeScript","React","Next.js","Python","FastAPI","PostgreSQL","pgvector"],
   "projects": [
     {
       "name": "Deplozen",
