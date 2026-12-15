@@ -48,6 +48,12 @@ Source: https://github.com/sayan365/smartgallery
 
 ## Playground
 
+### TiffinKit
+One page for all the files you share on X.
+“Can you DM me the link?” I built TiffinKit so readers can paste an X post URL and find the matching file without waiting for a reply. Creators can see which files people claim and keep old links working when a file moves.
+Creator tools · File sharing · Analytics
+Open TiffinKit: https://tiffinkit.pages.dev/
+
 ### MotoAlbum
 Explore 197 illustrated motorcycles by year, brand or country.
 A digital motorcycle album for exploring bikes by decade, brand, country or price. Try the timeline to see how the silhouettes change over the years.

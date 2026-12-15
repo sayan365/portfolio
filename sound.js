@@ -115,6 +115,7 @@ const audioKit = (() => {
   punch:()=>{wood(185);air(3800,320,.067,.24);wood(465,.083)},
   pagesays:()=>{glide(280,650,.12,.07);glide(440,920,.14,.044,.093)},
   deplozen:()=>{keys(2);air(400,2600,.28,.085,.05,.08)},
+  tiffinkit:()=>{wood(350);pluck(880,.055,.038);pluck(1320,.095,.023)},
   motorcycles:engine, motoalbum:engine,
   github:()=>[0,1,2,3,4,5].forEach(i=>voice('triangle',440+i*88,400+i*88,.049,.045,i*.032)),
   twitter:()=>{glide(1200,2200,.085,.027);glide(1800,1050,.118,.03,.076)},

@@ -1,6 +1,6 @@
 # Sayan Das
 
-Personal portfolio with eleven project stories, interactive name and role illustrations, a Kolkata taxi game, and optional Web Audio effects.
+Personal portfolio with twelve project stories, interactive name and role illustrations, a Kolkata taxi game, and optional Web Audio effects.
 
 ## Run locally
 
